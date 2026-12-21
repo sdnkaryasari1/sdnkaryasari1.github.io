@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SD Negeri Karyasari I | BERKARISMA - Kec. Rengasdengklok, Kab. Karawang</title>
+<style>
+  :root {
+    --navy: #0a2463;
+    --navy-dark: #06163d;
+    --blue: #1e40af;
+    --gold: #f59e0b;
+    --green: #10b981;
+    --bg: #f8fafc;
+    --white: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); line-height: 1.6; }
+
+  .topbar {
+    background: var(--navy-dark); color: #cbd5e1; font-size: 0.8rem;
+    padding: 8px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+  }
+  .topbar a { color: #fcd34d; text-decoration: none; font-weight: 600; }
+
+  .brand-header {
+    background: var(--white); border-bottom: 1px solid var(--border); padding: 14px 20px;
+  }
+  .brand-wrap {
+    max-width: 1180px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;
+  }
+  .brand { display: flex; align-items: center; gap: 14px; }
+  .brand-text h1 { font-size: 1.3rem; color: var(--navy); letter-spacing: 0.4px; line-height: 1.2; }
+  .brand-text span { font-size: 0.82rem; color: #b45309; font-weight: 700; display: block; }
+  .brand-text small { font-size: 0.76rem; color: var(--muted); }
+
+  .search-box {
+    display: flex; align-items: center; background: #f1f5f9; border: 1px solid #cbd5e1;
+    border-radius: 99px; padding: 5px 14px; width: 290px; max-width: 100%;
+  }
+  .search-box input {
+    border: none; background: transparent; outline: none; font-size: 0.85rem; width: 100%; padding: 4px;
+  }
+
+  nav {
+    background: var(--navy); position: sticky; top: 0; z-index: 100;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  }
+  .nav-inner {
+    max-width: 1180px; margin: 0 auto; padding: 8px 20px; display: flex; gap: 6px; flex-wrap: wrap;
+  }
+  nav a {
+    color: #e2e8f0; text-decoration: none; font-size: 0.86rem; font-weight: 600;
+    padding: 7px 13px; border-radius: 8px; transition: 0.2s;
+  }
+  nav a:hover { background: rgba(255,255,255,0.14); color: #fff; }
+
+  .hero {
+    background: linear-gradient(90deg, rgba(6,22,61,0.92) 0%, rgba(10,36,99,0.78) 55%, rgba(10,36,99,0.45) 100%),
+                url('banner-sekolah.jpg') center/cover no-repeat;
+    color: var(--white); padding: 72px 20px;
+  }
+  .hero-inner { max-width: 1180px; margin: 0 auto; }
+  .hero-content { max-width: 660px; }
+  .hero-badge {
+    display: inline-block; background: rgba(245,158,11,0.22); border: 1px solid var(--gold);
+    color: #fcd34d; padding: 5px 14px; border-radius: 99px; font-size: 0.78rem; font-weight: 700; margin-bottom: 14px;
+  }
+  .hero h2 { font-size: 2.25rem; line-height: 1.22; margin-bottom: 12px; }
+  .hero p { color: #e2e8f0; font-size: 1rem; margin-bottom: 24px; }
+  .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px; padding: 11px 20px; border-radius: 10px;
+    font-weight: 700; font-size: 0.9rem; text-decoration: none; border: none; cursor: pointer; transition: 0.2s;
+  }
+  .btn-gold { background: var(--gold); color: var(--navy-dark); box-shadow: 0 4px 14px rgba(245,158,11,0.35); }
+  .btn-gold:hover { background: #fbbf24; }
+  .btn-outline { background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.35); }
+  .btn-green { background: var(--green); color: #fff; }
+  .btn-navy { background: var(--navy); color: #fff; }
+
+  section { max-width: 1180px; margin: 0 auto; padding: 44px 20px; }
+  .sec-head { text-align: center; margin-bottom: 28px; }
+  .sec-head span { color: var(--blue); font-weight: 800; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 1px; }
+  .sec-head h2 { font-size: 1.65rem; color: var(--navy); margin-top: 4px; }
+  .sec-head p { color: var(--muted); font-size: 0.92rem; max-width: 660px; margin: 6px auto 0; }
+
+  .pillars-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+  .pillar-card {
+    background: var(--white); border: 1px solid var(--border); border-radius: 14px; padding: 22px;
+    display: flex; gap: 16px; align-items: flex-start; box-shadow: 0 4px 14px rgba(0,0,0,0.03);
+  }
+  .pillar-card h3 { color: var(--navy); font-size: 1.02rem; margin-bottom: 4px; }
+  .pillar-card p { color: var(--muted); font-size: 0.86rem; }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 22px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
+
+  .card {
+    background: var(--white); border: 1px solid var(--border); border-radius: 14px; padding: 22px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+  }
+  .card h3 { color: var(--navy); font-size: 1.08rem; margin-bottom: 10px; }
+
+  .kepsek-box { display: flex; gap: 18px; align-items: flex-start; flex-wrap: wrap; }
+  .kepsek-avatar {
+    width: 74px; height: 74px; border-radius: 50%; background: var(--navy); color: var(--gold);
+    display: flex; align-items: center; justify-content: center; font-size: 1.7rem; font-weight: 800; flex-shrink: 0;
+  }
+
+  .checklist label {
+    display: flex; align-items: center; gap: 10px; padding: 9px 12px; background: #f8fafc;
+    border: 1px solid var(--border); border-radius: 8px; margin-bottom: 8px; cursor: pointer; font-size: 0.9rem;
+  }
+  .form-group { margin-bottom: 12px; }
+  .form-group label { display: block; font-size: 0.84rem; font-weight: 700; margin-bottom: 4px; color: var(--navy); }
+  .form-group input {
+    width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.9rem;
+  }
+
+  .ann-item {
+    border-left: 4px solid var(--blue); padding: 12px 14px; background: #f8fafc;
+    border-radius: 0 10px 10px 0; margin-bottom: 12px;
+  }
+  .ann-date { font-size: 0.76rem; font-weight: 700; color: var(--blue); }
+  .ann-title { font-weight: 700; color: var(--navy); font-size: 0.95rem; margin: 2px 0; }
+
+  .video-wrap {
+    position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 12px;
+    background: #0f172a; border: 1px solid var(--border);
+  }
+  .video-wrap iframe {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;
+  }
+  .reel-card {
+    background: var(--white); border: 1px solid var(--border); border-radius: 14px; padding: 18px;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+  }
+  .soc-badge {
+    display: inline-block; font-size: 0.74rem; font-weight: 800; padding: 3px 10px; border-radius: 99px;
+  }
+  .soc-yt { background: #fee2e2; color: #b91c1c; }
+  .soc-fb { background: #dbeafe; color: #1d4ed8; }
+  .soc-tt { background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1; }
+
+  .portal-card {
+    background: var(--white); border: 1px solid var(--border); border-radius: 14px; padding: 20px;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+  }
+  .portal-tag {
+    display: inline-block; background: #eff6ff; color: var(--blue); font-size: 0.74rem;
+    font-weight: 700; padding: 3px 10px; border-radius: 99px; margin-bottom: 6px;
+  }
+  .steps { font-size: 0.83rem; color: var(--muted); padding-left: 18px; margin-top: 6px; }
+  .link-list { display: flex; flex-direction: column; gap: 8px; }
+
+  footer {
+    background: var(--navy-dark); color: #cbd5e1; padding: 40px 20px 24px; margin-top: 40px;
+  }
+  .footer-grid {
+    max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px;
+  }
+  .footer-grid h4 { color: var(--white); margin-bottom: 10px; font-size: 1rem; }
+  .footer-bottom {
+    max-width: 1180px; margin: 24px auto 0; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.1);
+    text-align: center; font-size: 0.82rem; color: #94a3b8;
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div>📍 Jln. Proklamasi No. 73, Dusun Karajan Utara, Desa Karyasari, Kec. Rengasdengklok, Kab. Karawang • ✉️ sdnkaryasari1rdk@gmail.com</div>
+  <div>📢 <a href="https://whatsapp.com/channel/0029VbDhTkWEwEjmlIS63f2M" target="_blank">Ikuti Saluran WhatsApp Resmi SDN Karyasari I →</a></div>
+</div>
+
+<div class="brand-header">
+  <div class="brand-wrap">
+    <div class="brand">
+      <img src="logo-sekolah.png" alt="Logo SDN Karyasari I" style="width:56px;height:56px;object-fit:contain;">
+      <div class="brand-text">
+        <h1>SD NEGERI KARYASARI I</h1>
+        <span>BERKARISMA • Berkarya, Berprestasi &amp; Berakhlak Mulia</span>
+        <small>NPSN: 20236363 • Kec. Rengasdengklok, Kab. Karawang</small>
+      </div>
+    </div>
+    <div class="search-box">
+      <input type="text" id="cariInput" placeholder="Cari info SPMB, NISN, Rapor, Video..." onkeyup="cariKonten()">
+      <span>🔍</span>
+    </div>
+  </div>
+</div>
+
+<nav>
+  <div class="nav-inner">
+    <a href="#beranda">Beranda</a>
+    <a href="#profil">Profil Sekolah</a>
+    <a href="#galeri-video">Video &amp; Reels</a>
+    <a href="#spmb">Info SPMB</a>
+    <a href="#pengumuman">Pengumuman &amp; Galeri</a>
+    <a href="#portal">Portal Warga &amp; Guru</a>
+    <a href="#kontak">Kontak</a>
+  </div>
+</nav>
+
+<div class="hero" id="beranda">
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-badge">🏫 SEKOLAH DASAR NEGERI • NPSN 20236363</div>
+      <h2>Program Unggulan Generasi BERKARISMA</h2>
+      <p>Berkarya, Berprestasi, dan Berakhlak Mulia — Menciptakan lingkungan belajar yang aman, nyaman, menyenangkan, dan berkarakter di SD Negeri Karyasari I.</p>
+      <div class="hero-btns">
+        <a href="#spmb" class="btn btn-gold">📝 Selengkapnya &amp; Info SPMB</a>
+        <a href="https://whatsapp.com/channel/0029VbDhTkWEwEjmlIS63f2M" target="_blank" class="btn btn-outline">📲 Gabung Saluran WA Sekolah</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="pilar">
+  <div class="sec-head">
+    <span>PILAR KEUNGGULAN</span>
+    <h2>Komitmen Pendidikan SDN Karyasari I</h2>
+  </div>
+  <div class="pillars-grid">
+    <div class="pillar-card">
+      <svg width="46" height="46" viewBox="0 0 48 48" fill="none" style="flex-shrink:0;">
+        <rect width="48" height="48" rx="12" fill="#FEF3C7"/>
+        <path d="M24 10C18.48 10 14 14.48 14 20C14 23.68 16 26.88 19 28.6V32C19 32.55 19.45 33 20 33H28C28.55 33 29 32.55 29 32V28.6C32 26.88 34 23.68 34 20C34 14.48 29.52 10 24 10Z" fill="#F59E0B"/>
+        <rect x="20" y="35" width="8" height="3" rx="1.5" fill="#0A2463"/>
+      </svg>
+      <div>
+        <h3>Unggul dalam Berkarya</h3>
+        <p>Mendorong kreativitas, literasi, numerasi, dan inovasi siswa melalui proyek kokurikuler serta pembelajaran aktif.</p>
+      </div>
+    </div>
+
+    <div class="pillar-card">
+      <svg width="46" height="46" viewBox="0 0 48 48" fill="none" style="flex-shrink:0;">
+        <rect width="48" height="48" rx="12" fill="#DBEAFE"/>
+        <circle cx="24" cy="20" r="9" fill="#1E40AF"/>
+        <path d="M19 27L16 38L24 34L32 38L29 27" fill="#F59E0B"/>
+      </svg>
+      <div>
+        <h3>Standar Belajar &amp; Berprestasi</h3>
+        <p>Membina potensi akademik dan non-akademik (Pramuka, olahraga, seni) agar siap berprestasi di berbagai ajang lomba.</p>
+      </div>
+    </div>
+
+    <div class="pillar-card">
+      <svg width="46" height="46" viewBox="0 0 48 48" fill="none" style="flex-shrink:0;">
+        <rect width="48" height="48" rx="12" fill="#D1FAE5"/>
+        <path d="M24 10L12 15V24C12 31.5 17.1 38.4 24 40C30.9 38.4 36 31.5 36 24V15L24 10Z" fill="#10B981"/>
+        <path d="M19 24L22.5 27.5L29.5 20.5" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div>
+        <h3>Unggul dalam Berakhlak Mulia</h3>
+        <p>Membiasakan sikap santun, jujur, disiplin, peduli lingkungan, dan taat beribadah dalam keseharian siswa.</p>
+      </div>
+    </div>
+
+    <div class="pillar-card">
+      <svg width="46" height="46" viewBox="0 0 48 48" fill="none" style="flex-shrink:0;">
+        <rect width="48" height="48" rx="12" fill="#E0E7FF"/>
+        <path d="M24 11L10 21H14V36H34V21H38L24 11Z" fill="#0A2463"/>
+        <rect x="21" y="26" width="6" height="10" fill="#F59E0B"/>
+      </svg>
+      <div>
+        <h3>Budaya Sekolah Aman &amp; Nyaman</h3>
+        <p>Mewujudkan lingkungan ramah anak, bersih, sehat, serta kemitraan harmonis antara guru dan orang tua murid.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="profil">
+  <div class="sec-head">
+    <span>IDENTITAS SATUAN PENDIDIKAN</span>
+    <h2>Profil &amp; Sambutan Kepala Sekolah</h2>
+  </div>
+  <div class="grid-2">
+    <div class="card">
+      <div class="kepsek-box">
+        <div class="kepsek-avatar">YY</div>
+        <div>
+          <h3>Sambutan Kepala Sekolah</h3>
+          <p style="font-size:0.85rem;color:var(--blue);font-weight:700;margin-bottom:8px;">Yanti Yochefa, S.Pd. • Kepala SDN Karyasari I</p>
+          <p style="font-size:0.9rem;color:var(--muted);">
+            "Assalamu'alaikum Wr. Wb. Selamat datang di portal resmi SD Negeri Karyasari I. Website ini kami hadirkan sebagai pusat informasi transparan bagi orang tua murid, alumni, dan masyarakat dalam mendampingi putra-putri kita menjadi generasi BERKARISMA."
+          </p>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Data Pokok &amp; Fasilitas Sekolah</h3>
+      <ul style="padding-left:18px;font-size:0.88rem;color:var(--text);line-height:1.8;">
+        <li><strong>Nama Resmi:</strong> SD Negeri Karyasari I (NPSN: 20236363)</li>
+        <li><strong>Alamat Lengkap:</strong> Jln. Proklamasi No. 73, RT/RW 05/02, Dusun Karajan Utara, Desa Karyasari, Kec. Rengasdengklok, Kab. Karawang 41352</li>
+        <li><strong>Rombongan Belajar:</strong> Kelas 1A – 6B (Kurikulum Merdeka)</li>
+        <li><strong>Fasilitas:</strong> Ruang belajar nyaman, Perpustakaan, Lapangan Olahraga, Sarana Ibadah, Ruang UKS, &amp; Sanitasi Bersih.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="galeri-video" style="background:#f1f5f9;border-radius:20px;">
+  <div class="sec-head">
+    <span>DOKUMENTASI VISUAL</span>
+    <h2>Galeri Video &amp; Reels Kegiatan Sekolah</h2>
+    <p>Saksikan keseruan kegiatan belajar, Pramuka, P5, dan prestasi siswa SDN Karyasari I melalui pemutar langsung maupun kanal media sosial resmi.</p>
+  </div>
+
+  <div class="grid-2" style="align-items:center;margin-bottom:24px;">
+    <div class="card">
+      <div class="video-wrap">
+        <iframe id="playerUtama" src="https://www.youtube.com/embed?listType=search&list=Kegiatan+Sekolah+Dasar+Pramuka+Kurikulum+Merdeka" title="Pemutar Video Kegiatan Sekolah" allowfullscreen></iframe>
+      </div>
+      <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+        <input type="text" id="inputVideoUrl" placeholder="Tempel link video YouTube di sini untuk langsung diputar..." style="flex:1;padding:8px 12px;border:1px solid #cbd5e1;border-radius:8px;font-size:0.85rem;">
+        <button class="btn btn-navy" style="padding:8px 14px;font-size:0.84rem;" onclick="putarVideoBaru()">▶️ Putar di Layar</button>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:14px;">
+      <div class="reel-card">
+        <div>
+          <span class="soc-badge soc-fb">📘 FACEBOOK REELS &amp; VIDEO</span>
+          <h3 style="margin-top:6px;">Dokumentasi Kegiatan &amp; Prestasi Siswa</h3>
+          <p style="font-size:0.86rem;color:var(--muted);">Tonton kumpulan video pendek (Reels), upacara bendera, lomba siswa, dan kegiatan sekolah di halaman Facebook resmi kami.</p>
+        </div>
+        <a href="https://www.facebook.com" target="_blank" class="btn btn-navy" style="justify-content:center;">Buka Video &amp; Reels Facebook →</a>
+      </div>
+
+      <div class="reel-card">
+        <div>
+          <span class="soc-badge soc-tt">🎵 TIKTOK EDUKASI &amp; KREATIVITAS</span>
+          <h3 style="margin-top:6px;">Video Pendek Keseharian Generasi BERKARISMA</h3>
+          <p style="font-size:0.86rem;color:var(--muted);">Ikuti keseruan ice breaking kelas, gerakan 7 kebiasaan anak Indonesia hebat, dan karya siswa di TikTok sekolah.</p>
+        </div>
+        <a href="https://www.tiktok.com" target="_blank" class="btn btn-gold" style="justify-content:center;">Tonton Reels di TikTok →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="spmb" style="background:#eff6ff;border-radius:20px;margin-top:28px;">
+  <div class="sec-head">
+    <span>PENERIMAAN MURID BARU</span>
+    <h2>Bundel Informasi &amp; Pra-Pendaftaran SPMB</h2>
+    <p>Terhubung dengan Portal SPMB Resmi Pemerintah Kabupaten Karawang serta formulir pra-pendaftaran panitia sekolah.</p>
+  </div>
+  <div class="grid-2">
+    <div class="card">
+      <h3>📋 Checklist Berkas Persyaratan SPMB</h3>
+      <div class="checklist">
+        <label><input type="checkbox"> Fotokopi Kartu Keluarga (KK) terbaru</label>
+        <label><input type="checkbox"> Fotokopi Akta Kelahiran calon peserta didik</label>
+        <label><input type="checkbox"> Pas Foto berwarna ukuran 3x4 (3 lembar)</label>
+        <label><input type="checkbox"> Fotokopi KTP Orang Tua / Wali</label>
+        <label><input type="checkbox"> Fotokopi Ijazah / Surat Keterangan TK/PAUD (jika ada)</label>
+        <label><input type="checkbox"> Kartu KIP / PKH / KKS (khusus jalur afirmasi)</label>
+      </div>
+      <a href="https://karawangkab.go.id" target="_blank" class="btn btn-navy" style="width:100%;justify-content:center;margin-top:10px;">🌐 Buka Portal SPMB Resmi Kab. Karawang →</a>
+    </div>
+    <div class="card">
+      <h3>📝 Formulir Pra-Pendaftaran Online (Via WA Panitia)</h3>
+      <div class="form-group">
+        <label>Nama Lengkap Calon Siswa</label>
+        <input type="text" id="spmb_nama" placeholder="Masukkan nama sesuai Akta Kelahiran">
+      </div>
+      <div class="form-group">
+        <label>Tempat, Tanggal Lahir</label>
+        <input type="text" id="spmb_ttl" placeholder="Contoh: Karawang, 12 Mei 2020">
+      </div>
+      <div class="form-group">
+        <label>Nama Orang Tua / Wali</label>
+        <input type="text" id="spmb_ortu" placeholder="Masukkan nama ayah/ibu">
+      </div>
+      <div class="form-group">
+        <label>Alamat Dusun / RT / RW</label>
+        <input type="text" id="spmb_alamat" placeholder="Contoh: Dusun Karajan Utara RT 05/02">
+      </div>
+      <button class="btn btn-green" style="width:100%;justify-content:center;" onclick="kirimSPMB()">📲 Kirim Pra-Pendaftaran ke Panitia WA</button>
+    </div>
+  </div>
+</section>
+
+<section id="pengumuman">
+  <div class="sec-head">
+    <span>INFORMASI &amp; ARSIP DOKUMENTASI</span>
+    <h2>Papan Pengumuman, Kalender &amp; Galeri Kegiatan</h2>
+  </div>
+  <div class="grid-2">
+    <div class="card">
+      <h3>📅 Jadwal Resmi Semester 1 &amp; 2 (2026/2027)</h3>
+      <div class="ann-item">
+        <div class="ann-date">RABU, 23 DESEMBER 2026</div>
+        <div class="ann-title">Penetapan &amp; Pembagian Rapor Semester Ganjil</div>
+        <p style="font-size:0.85rem;color:var(--muted);">Pengambilan rapor dilaksanakan di ruang kelas masing-masing bersama Wali Kelas.</p>
+      </div>
+      <div class="ann-item">
+        <div class="ann-date">24 DESEMBER 2026 – 10 JANUARI 2027</div>
+        <div class="ann-title">Libur Akhir Semester Ganjil</div>
+        <p style="font-size:0.85rem;color:var(--muted);">Peserta didik belajar mandiri di rumah bersama keluarga.</p>
+      </div>
+      <div class="ann-item" style="border-left-color:var(--green);">
+        <div class="ann-date" style="color:var(--green);">SENIN, 11 JANUARI 2027</div>
+        <div class="ann-title">Hari Pertama Masuk Sekolah Semester Genap</div>
+        <p style="font-size:0.85rem;color:var(--muted);">Seluruh siswa kembali masuk pukul 07.00 WIB mengenakan seragam rapi.</p>
+      </div>
+    </div>
+    <div class="card">
+      <h3>📸 Galeri Arsip Dokumentasi &amp; Pojok Literasi Siswa</h3>
+      <p style="font-size:0.86rem;color:var(--muted);margin-bottom:12px;">Akses album foto kegiatan sekolah dan perpustakaan buku bacaan digital resmi Kemendikdasmen:</p>
+      <div class="link-list">
+        <a href="https://drive.google.com/drive/folders/1c-pT0rF_K8e-9aB1mN2xQ3wZ4vL5yH6j" target="_blank" class="btn btn-gold" style="justify-content:center;">📁 Album Foto Kegiatan &amp; Kenaikan Kelas (Google Drive)</a>
+        <a href="https://buku.kemdikbud.go.id/katalog/buku-non-teks" target="_blank" class="btn btn-navy" style="justify-content:center;">📚 Katalog Buku Bacaan Non-Teks Siswa</a>
+        <a href="https://budi.kemdikbud.go.id/" target="_blank" class="btn btn-green" style="justify-content:center;">📖 Portal Buku Digital (BUDI) Kemendikbud</a>
+        <a href="https://literacycloud.org/" target="_blank" class="btn btn-outline" style="background:#f1f5f9;color:var(--navy);border-color:#cbd5e1;justify-content:center;">🌍 Cerita Anak Bergambar (Literacy Cloud)</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="portal">
+  <div class="sec-head">
+    <span>LAYANAN DIGITAL SATU PINTU</span>
+    <h2>Portal Orang Tua, Alumni &amp; Perangkat Kerja Guru</h2>
+  </div>
+  <div class="grid-3">
+    <div class="portal-card">
+      <div>
+        <span class="portal-tag">PUSDATIN KEMENDIKDASMEN</span>
+        <h3>🔍 Cek NISN &amp; Cetak Kartu NISN</h3>
+        <p style="font-size:0.85rem;color:var(--muted);">Cek Nomor Induk Siswa Nasional secara mandiri untuk siswa aktif maupun alumni:</p>
+        <ol class="steps">
+          <li>Pilih menu <strong>Pencarian Nama</strong> atau NISN.</li>
+          <li>Isi Nama Siswa, Tempat/Tgl Lahir &amp; <strong>Nama Ibu Kandung</strong>.</li>
+          <li>Centang kode keamanan lalu klik <strong>Cari Data</strong>.</li>
+        </ol>
+      </div>
+      <a href="https://nisn.data.kemendikdasmen.go.id/" target="_blank" class="btn btn-gold" style="justify-content:center;">Buka Portal Cek NISN →</a>
+    </div>
+
+    <div class="portal-card">
+      <div>
+        <span class="portal-tag">ALUMNI &amp; BANTUAN PIP</span>
+        <h3>🎓 Verval Lulusan &amp; Cek Bantuan PIP</h3>
+        <p style="font-size:0.85rem;color:var(--muted);">Pemadanan data NISN lulusan untuk pendaftaran SMP serta pengecekan status penerima Program Indonesia Pintar (PIP).</p>
+      </div>
+      <div class="link-list">
+        <a href="https://pd.data.kemendikdasmen.go.id/verval-lulusan/" target="_blank" class="btn btn-navy" style="justify-content:center;">Verval Lulusan NISN →</a>
+        <a href="https://pip.kemendikdasmen.go.id/" target="_blank" class="btn btn-green" style="justify-content:center;">Cek Penerima PIP →</a>
+        <a href="https://wa.me/6285888915557?text=Assalamu'alaikum%20Admin%20SDN%20Karyasari%20I,%20saya%20ingin%20mengajukan%20layanan%20surat%20keterangan/mutasi%20siswa." target="_blank" class="btn btn-outline" style="background:#f1f5f9;color:var(--navy);border-color:#cbd5e1;justify-content:center;">Layanan Surat &amp; Mutasi (WA)</a>
+      </div>
+    </div>
+
+    <div class="portal-card">
+      <div>
+        <span class="portal-tag">KHUSUS GURU &amp; WALI KELAS</span>
+        <h3>💼 Portal Kerja Guru &amp; Alat Bantu</h3>
+        <p style="font-size:0.85rem;color:var(--muted);">Akses cepat aplikasi penyusunan deskripsi rapor, generator label sampul rapor, dan draf SKP e-Kinerja BKN:</p>
+      </div>
+      <div class="link-list">
+        <a href="https://garuda-nusaops.github.io/" target="_blank" class="btn btn-navy" style="justify-content:center;">🚀 Portal Kerja Guru (PIN: KARYASARI1)</a>
+        <a href="https://garuda-nusaops.github.io/label-rapor.html" target="_blank" class="btn btn-green" style="justify-content:center;">🏷️ Generator Label Sampul Rapor</a>
+        <a href="https://garuda-nusaops.github.io/skp-ekinerja.html" target="_blank" class="btn btn-gold" style="justify-content:center;">📋 Generator Draf SKP e-Kinerja</a>
+                </div>
+    </div>
+  </div>
+</section>
+
+<footer id="kontak">
+  <div class="footer-grid">
+    <div>
+      <h4>SD NEGERI KARYASARI I</h4>
+      <p style="font-size:0.86rem;">NPSN: 20236363 • Mewujudkan generasi yang BERKARISMA: Berkarya, Berprestasi, dan Berakhlak Mulia di lingkungan belajar yang aman dan nyaman.</p>
+    </div>
+    <div>
+      <h4>Kontak &amp; Alamat Resmi</h4>
+      <p style="font-size:0.86rem;">📍 Jln. Proklamasi No. 73, RT/RW 05/02, Dusun Karajan Utara, Desa Karyasari, Kec. Rengasdengklok, Kab. Karawang 41352<br>✉️ sdnkaryasari1rdk@gmail.com<br>📲 WhatsApp Layanan: 0858-8891-5557</p>
+    </div>
+    <div>
+      <h4>Tautan Resmi</h4>
+      <p style="font-size:0.86rem;">
+        • <a href="https://whatsapp.com/channel/0029VbDhTkWEwEjmlIS63f2M" target="_blank" style="color:#fcd34d;">Saluran WhatsApp SDN Karyasari I</a><br>
+        • <a href="https://karawangkab.go.id" target="_blank" style="color:#fcd34d;">Portal SPMB Kab. Karawang</a><br>
+        • <a href="https://nisn.data.kemendikdasmen.go.id/" target="_blank" style="color:#fcd34d;">Cek NISN Kemendikdasmen</a>
+      </p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2026 SD Negeri Karyasari I Rengasdengklok • Dikelola Tim Internal Sekolah
+  </div>
+</footer>
+
+<audio id="marsAudio" loop preload="auto">
+  <source src="mars-sdnkaryasari1.mp3" type="audio/mpeg">
+</audio>
+
+<button id="marsBtn" onclick="toggleMars()" style="position:fixed;bottom:20px;right:20px;z-index:999;background:#0a2463;color:#fcd34d;border:2px solid #f59e0b;padding:10px 16px;border-radius:99px;font-weight:700;font-size:0.85rem;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,0.25);display:flex;align-items:center;gap:8px;">
+  🎵 Putar Mars SDN Karyasari I
+</button>
+
+<script>
+function cariKonten() {
+  const q = document.getElementById('cariInput').value.toLowerCase();
+  if (!q) return;
+  if (q.includes('spmb') || q.includes('daftar')) location.hash = '#spmb';
+  else if (q.includes('video') || q.includes('reels') || q.includes('tiktok')) location.hash = '#galeri-video';
+  else if (q.includes('nisn') || q.includes('pip') || q.includes('guru')) location.hash = '#portal';
+  else if (q.includes('rapor') || q.includes('libur')) location.hash = '#pengumuman';
+}
+
+function putarVideoBaru() {
+  const url = document.getElementById('inputVideoUrl').value.trim();
+  if (!url) return alert('Silakan tempel link video YouTube terlebih dahulu.');
+  let videoId = '';
+  if (url.includes('youtu.be/')) videoId = url.split('youtu.be/')[1].split('?')[0];
+  else if (url.includes('watch?v=')) videoId = url.split('watch?v=')[1].split('&')[0];
+  else if (url.includes('shorts/')) videoId = url.split('shorts/')[1].split('?')[0];
+
+  if (videoId) {
+    document.getElementById('playerUtama').src = `https://www.youtube.com/embed/${videoId}?autoplay=1`;
+    if (!mars.paused) { mars.pause(); updateTombolMars(); }
+  } else {
+    alert('Format link YouTube tidak dikenali. Gunakan link youtube.com atau youtu.be.');
+  }
+}
+
+function kirimSPMB() {
+  const nama = document.getElementById('spmb_nama').value.trim();
+  const ttl = document.getElementById('spmb_ttl').value.trim();
+  const ortu = document.getElementById('spmb_ortu').value.trim();
+  const alamat = document.getElementById('spmb_alamat').value.trim();
+  if (!nama || !ortu) {
+    alert('Mohon lengkapi Nama Calon Siswa dan Nama Orang Tua terlebih dahulu.');
+    return;
+  }
+  const pesan = `Assalamu'alaikum Panitia SPMB SDN Karyasari I,%0A%0ASaya ingin mendaftarkan putra/putri kami:%0A• Nama Calon Siswa: *${nama}*%0A• Tempat/Tgl Lahir: ${ttl || '-'}%0A• Nama Orang Tua/Wali: *${ortu}*%0A• Alamat: ${alamat || '-'}%0A%0AMohon informasi jadwal penyerahan berkas fisik ke sekolah. Terima kasih.`;
+  window.open(`https://wa.me/6285888915557?text=${pesan}`, '_blank');
+}
+
+const mars = document.getElementById('marsAudio');
+const marsBtn = document.getElementById('marsBtn');
+let sudahDicoba = false;
+
+function updateTombolMars() {
+  if (!mars.paused) {
+    marsBtn.innerHTML = '⏸️ Hentikan Mars Sekolah';
+    marsBtn.style.background = '#10b981';
+    marsBtn.style.color = '#ffffff';
+  } else {
+    marsBtn.innerHTML = '🎵 Putar Mars SDN Karyasari I';
+    marsBtn.style.background = '#0a2463';
+    marsBtn.style.color = '#fcd34d';
+  }
+}
+
+function toggleMars() {
+  if (mars.paused) mars.play();
+  else mars.pause();
+  updateTombolMars();
+}
+
+function mulaiOtomatis() {
+  if (!sudahDicoba) {
+    sudahDicoba = true;
+    mars.play().then(updateTombolMars).catch(() => {});
+  }
+}
+
+window.addEventListener('load', () => {
+  mars.play().then(() => {
+    sudahDicoba = true;
+    updateTombolMars();
+  }).catch(() => {});
+});
+
+document.addEventListener('click', mulaiOtomatis, { once: true });
+document.addEventListener('touchstart', mulaiOtomatis, { once: true });
+</script>
+</body>
+</html>

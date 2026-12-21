@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E-Presensi PTK Online | SDN Karyasari I</title>
+<style>
+  :root{--navy:#0b2545;--blue:#1d4ed8;--gold:#f59e0b;--green:#10b981;--red:#ef4444;--bg:#f1f5f9;--text:#1e293b;--border:#cbd5e1}
+  *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,sans-serif}
+  body{background:var(--bg);color:var(--text);line-height:1.45}
+  .top{background:var(--navy);color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+  .badge{background:var(--gold);color:var(--navy);font-weight:800;font-size:.74rem;padding:4px 10px;border-radius:6px}
+  .sync-pill{font-size:.74rem;padding:3px 9px;border-radius:99px;font-weight:700;background:#065f46;color:#a7f3d0;display:inline-block;margin-top:3px}
+  .clock-box{background:rgba(255,255,255,.12);padding:6px 14px;border-radius:10px;text-align:right;border:1px solid rgba(255,255,255,.2)}
+  .clock-box b{font-size:1.15rem;color:var(--gold);display:block;letter-spacing:1px}
+  .clock-box span{font-size:.75rem;color:#e2e8f0}
+  .wrap{max-width:1200px;margin:18px auto;padding:0 16px}
+  .card{background:#fff;border-radius:14px;padding:18px;box-shadow:0 3px 12px rgba(0,0,0,.06);border:1px solid #e2e8f0;margin-bottom:16px}
+  .stat-row{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:16px}
+  @media(max-width:850px){.stat-row{grid-template-columns:repeat(3,1fr)}}
+  .stat{background:#fff;border-radius:12px;padding:11px;border:1px solid #e2e8f0;text-align:center}
+  .stat b{display:block;font-size:1.3rem;color:var(--navy)}.stat span{font-size:.74rem;color:#64748b;font-weight:700}
+  .tabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+  .tab-grp{display:flex;gap:8px;flex-wrap:wrap}
+  .tab{padding:9px 16px;border-radius:9px;font-weight:700;font-size:.86rem;border:1.5px solid var(--border);background:#fff;color:var(--navy);cursor:pointer}
+  .tab.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 14px;border-radius:8px;font-weight:700;font-size:.82rem;border:none;cursor:pointer}
+  .b-blue{background:var(--blue);color:#fff}.b-green{background:var(--green);color:#fff}.b-gold{background:var(--gold);color:var(--navy)}.b-red{background:var(--red);color:#fff}.b-out{background:#f8fafc;color:var(--navy);border:1.5px solid var(--border)}
+  .guru-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px}
+  .g-card{background:#fff;border:1.5px solid #e2e8f0;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px;transition:all .2s}
+  .g-card.done{border-color:#10b981;background:#f0fdf4}
+  .g-card.izin{border-color:#f59e0b;background:#fffbeb}
+  .g-head{display:flex;align-items:center;gap:10px}
+  .avatar{width:42px;height:42px;border-radius:50%;background:var(--navy);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:.95rem;flex-shrink:0}
+  .g-info b{font-size:.94rem;color:var(--navy);display:block}.g-info span{font-size:.76rem;color:#64748b}
+  .g-time{display:flex;gap:8px;font-size:.78rem;background:#fff;padding:6px 10px;border-radius:8px;border:1px solid #cbd5e1;justify-content:space-between}
+  .g-acts{display:flex;gap:5px;flex-wrap:wrap}
+  .g-acts button{flex:1;padding:7px 8px;border-radius:7px;font-weight:700;font-size:.78rem;border:1px solid #cbd5e1;cursor:pointer;background:#fff;color:var(--navy)}
+  .g-acts button.masuk{background:#10b981;color:#fff;border-color:#10b981}
+  .g-acts button.pulang{background:#1d4ed8;color:#fff;border-color:#1d4ed8}
+  .g-acts button.st-btn{flex:0 0 34px;padding:7px 0;font-size:.74rem}
+  table{width:100%;border-collapse:collapse;font-size:.74rem}
+  th,td{border:1px solid #94a3b8;padding:4px 5px;text-align:center}
+  th{background:#e2e8f0;color:#0f172a}
+  td.nm{text-align:left;font-weight:600;white-space:nowrap;padding:4px 8px}
+  .kop{text-align:center;border-bottom:3px double #000;padding-bottom:8px;margin-bottom:12px}
+  .ttd-grid{display:grid;grid-template-columns:1fr 1fr;margin-top:22px;text-align:center;font-size:.86rem}
+  .hide{display:none}
+  @media print{
+    @page{size:landscape;margin:10mm}
+    .no-print{display:none!important}
+    body{background:#fff}
+    .wrap{max-width:100%;margin:0;padding:0}
+    .card{box-shadow:none;border:none;padding:0}
+    table{font-size:7.5pt} th,td{border:1px solid #000;padding:3px}
+  }
+</style>
+</head>
+<body>
+<div class="top no-print">
+  <div style="display:flex;align-items:center;gap:10px">
+    <span class="badge">E-PRESENSI PTK</span>
+    <div>
+      <div style="font-weight:800;font-size:1.02rem">SISTEM ABSENSI DIGITAL GURU &amp; TENDIK — SDN KARYASARI I</div>
+      <div style="font-size:.75rem;color:#cbd5e1">Terintegrasi Google Sheets Sekolah • Dilengkapi PIN Pengaman Kepala Sekolah</div>
+      <span class="sync-pill" id="syncStatus">⏳ Menghubungkan ke Google Sheets...</span>
+    </div>
+  </div>
+  <div class="clock-box">
+    <b id="jamLive">00:00:00</b>
+    <span id="tglLive">Senin, 21 Desember 2026</span>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="stat-row no-print">
+    <div class="stat"><b id="sTot">16</b><span>Total PTK</span></div>
+    <div class="stat" style="border-bottom:4px solid #10b981"><b id="sHadir">0</b><span>Hadir (H)</span></div>
+    <div class="stat" style="border-bottom:4px solid #f59e0b"><b id="sSakit">0</b><span>Sakit (S)</span></div>
+    <div class="stat" style="border-bottom:4px solid #3b82f6"><b id="sIzin">0</b><span>Izin (I)</span></div>
+    <div class="stat" style="border-bottom:4px solid #8b5cf6"><b id="sDl">0</b><span>Dinas Luar (DL)</span></div>
+    <div class="stat" style="border-bottom:4px solid #ef4444"><b id="sBelum">16</b><span>Belum Absen</span></div>
+  </div>
+
+  <div class="tabs no-print">
+    <div class="tab-grp">
+      <button class="tab active" id="tab1" onclick="setTab(1)">⚡ 1. Absen Hari Ini (1-Klik)</button>
+      <button class="tab" id="tab2" onclick="setTab(2)">📊 2. Rekap Matriks Bulanan</button>
+      <button class="tab" id="tab3" onclick="bukaAdminKepsek()">🔒 3. Panel Kepsek &amp; PTK</button>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn b-out" onclick="tarikCloud()">🔄 Segarkan Data</button>
+      <button class="btn b-green" onclick="salinWA()">📲 Salin Rekap ke WA Grup</button>
+    </div>
+  </div>
+
+  <!-- TAB 1: ABSEN HARIAN -->
+  <div id="sec1">
+    <div class="card no-print" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:12px 16px">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <label style="font-weight:700;font-size:.85rem;color:var(--navy)">📅 Tanggal Absensi:</label>
+        <input type="date" id="tglPilih" style="padding:6px 10px;border:1.5px solid var(--border);border-radius:8px;font-weight:700" onchange="cekUbahTanggal()">
+        <span style="font-size:.78rem;color:#64748b">Batas Jam Masuk: <b>07:15 WIB</b></span>
+      </div>
+      <input id="cariGuru" placeholder="🔍 Cari nama guru..." style="padding:7px 12px;border:1.5px solid var(--border);border-radius:8px;min-width:220px" oninput="renderHarian()">
+    </div>
+    <div class="guru-grid" id="gridGuru"></div>
+  </div>
+
+  <!-- TAB 2: REKAP BULANAN -->
+  <div class="card hide" id="sec2">
+    <div class="no-print" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px">
+      <div style="display:flex;align-items:center;gap:8px">
+        <label style="font-weight:700;font-size:.86rem">Pilih Bulan Rekap:</label>
+        <input type="month" id="blnPilih" style="padding:6px 10px;border:1.5px solid var(--border);border-radius:8px;font-weight:700" onchange="renderBulanan()">
+      </div>
+      <button class="btn b-gold" onclick="window.print()">🖨️ Cetak Rekap Bulanan (Landscape F4/A4)</button>
+    </div>
+    <div class="kop">
+      <h3 style="font-size:1.05rem">PEMERINTAH KABUPATEN KARAWANG — DINAS PENDIDIKAN PEMUDA DAN OLAHRAGA</h3>
+      <h2 style="font-size:1.15rem">SD NEGERI KARYASARI I</h2>
+      <p style="font-size:.8rem">Kecamatan Rengasdengklok, Kabupaten Karawang</p>
+      <div style="font-weight:800;margin-top:6px;font-size:.95rem" id="judulRekap">REKAPITULASI KEHADIRAN GURU DAN TENAGA KEPENDIDIKAN</div>
+    </div>
+    <div style="overflow-x:auto" id="boxTabelBulan"></div>
+    <div class="ttd-grid">
+      <div>Mengetahui,<br>Kepala SDN Karyasari I<br><br><br><br><b>Karyanti Yochepa, S.Pd.</b><br>NIP. 19711031 200012 2 001</div>
+      <div>Rengasdengklok, <span contenteditable="true" style="border-bottom:1px dashed #94a3b8;padding:0 4px">31 Desember 2026</span><br>Koordinator Kedisiplinan / Petugas Presensi<br><br><br><br><b>Rofikoh, S.Ag.</b><br>NIP. 19670311 200003 2 002</div>
+    </div>
+  </div>
+
+  <!-- TAB 3: PANEL KEPSEK & ADMIN (TERKUNCI PIN) -->
+  <div class="card hide no-print" id="sec3">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px">
+      <div>
+        <h3 style="color:var(--navy);font-size:1rem">🔒 Panel Kepala Sekolah &amp; Manajemen PTK SDN Karyasari I</h3>
+        <p style="font-size:.8rem;color:#64748b">Akses terlindungi PIN Kepala Sekolah (<b>202701</b>). Data PTK sesuai Dapodik terbaru.</p>
+      </div>
+      <div style="display:flex;gap:8px">
+        <button class="btn b-out" onclick="backupAll()">💾 Unduh Cadangan JSON</button>
+        <button class="btn b-green" onclick="tambahPtk()">➕ Tambah 1 PTK</button>
+      </div>
+    </div>
+    <table>
+      <thead><tr><th style="width:40px">No</th><th>Nama Lengkap &amp; Gelar</th><th>NIP / NUPTK</th><th>Jabatan / Tugas</th><th style="width:60px">Hapus</th></tr></thead>
+      <tbody id="tbPtk"></tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+const API_URL = ['https://script', 'google', 'com/macros/s/AKfycbyvqyrqin3DRiXbUcg9EeVRVjHFbRIg8C9kYJmbEpLEzYCaAYXjK-7ogaaKxJ5ZbivPFg/exec'].join('.');
+const PIN_KEPSEK = '202701';
+
+const K_PTK='sdn_ks1_ptk_v2', K_LOG='sdn_ks1_absen_v2';
+let ptk=[
+  {nama:'Karyanti Yochepa, S.Pd.',nip:'19711031 200012 2 001',jab:'Kepala Sekolah'},
+  {nama:'Rofikoh, S.Ag.',nip:'19670311 200003 2 002',jab:'Guru PAI / Bendahara BOSP'},
+  {nama:'Tuti Helminah, S.Pd.I.',nip:'19730525 202321 2 002',jab:'Guru PAI'},
+  {nama:'Warma Wiguna, S.Pd.',nip:'19810610 202521 1 006',jab:'Guru Kelas'},
+  {nama:'Neneng Cucu Kurnia, S.Pd.',nip:'19930313 202421 2 043',jab:'Guru / Wali Kelas'},
+  {nama:'Syamsiyah, S.Pd.',nip:'19940509 202421 2 035',jab:'Guru Kelas'},
+  {nama:'Ulfah Mubarokah Saefudin, S.Pd.',nip:'19960322 202521 2 049',jab:'Guru Kelas'},
+  {nama:'Sindi Triyani, S.Pd.',nip:'20010222 202521 2 017',jab:'Guru Kelas'},
+  {nama:'Ayuni Eka Dewi',nip:'-',jab:'Guru Kelas'},
+  {nama:'Tri Ananda Putra, S.Pd.',nip:'5653779680130082',jab:'Guru Kelas'},
+  {nama:'Gina Tri Septiani',nip:'-',jab:'Guru Kelas'},
+  {nama:'Winu Salamah, S.Pd.',nip:'-',jab:'Guru Kelas'},
+  {nama:'Subhan, S.Ag.',nip:'-',jab:'Guru Kelas'},
+  {nama:'Teten Suratman',nip:'-',jab:'TU / Operator Sekolah (Tendik)'},
+  {nama:'Anwar Sidik',nip:'-',jab:'Tenaga Kependidikan'},
+  {nama:'Darustina',nip:'-',jab:'Tenaga Kependidikan'}
+];
+let logs={}, tglHariIni='';
+
+function init(){
+  const p=JSON.parse(localStorage.getItem(K_PTK)||'null');
+  if(p && Array.isArray(p) && p.length) ptk=p;
+  const l=JSON.parse(localStorage.getItem(K_LOG)||'null');
+  if(l) logs=l;
+  const now=new Date();
+  tglHariIni=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');
+  document.getElementById('tglPilih').value=tglHariIni;
+  document.getElementById('blnPilih').value=tglHariIni.slice(0,7);
+  updateClock(); setInterval(updateClock,1000);
+  renderHarian(); renderPtk(); tarikCloud();
+}
+
+function updateClock(){
+  const d=new Date();
+  document.getElementById('jamLive').textContent=d.toTimeString().slice(0,8);
+  document.getElementById('tglLive').textContent=d.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+}
+
+function saveLocal(){
+  localStorage.setItem(K_PTK,JSON.stringify(ptk));
+  localStorage.setItem(K_LOG,JSON.stringify(logs));
+}
+
+function setSyncBadge(txt,ok){
+  const el=document.getElementById('syncStatus');
+  el.textContent=txt;
+  el.style.background=ok?'#065f46':'#92400e';
+}
+
+async function tarikCloud(){
+  setSyncBadge('🔄 Menyinkronkan dengan Google Sheets...',true);
+  try{
+    const res=await fetch(API_URL);
+    const json=await res.json();
+    if(json.ok && json.logs){
+      logs=json.logs; saveLocal(); renderHarian();
+      if(!document.getElementById('sec2').classList.contains('hide')) renderBulanan();
+      setSyncBadge('🟢 Terhubung Online • Google Sheets SDN Karyasari I',true);
+    }
+  }catch(err){
+    setSyncBadge('⚠️ Koneksi Lemah • Menggunakan Cache Lokal',false);
+  }
+}
+
+async function kirimCloud(payload){
+  saveLocal(); renderHarian();
+  setSyncBadge('⏳ Menyimpan ke Google Sheets...',true);
+  try{
+    await fetch(API_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+    setSyncBadge('🟢 Tersimpan ke Google Sheets Sekolah',true);
+  }catch(e){
+    setSyncBadge('⚠️ Tersimpan di HP (Gagal kirim ke server)',false);
+  }
+}
+
+function getLog(tgl,idx){ return (logs[tgl] && logs[tgl][idx]) ? logs[tgl][idx] : null; }
+
+function absenMasuk(idx){
+  const tgl=document.getElementById('tglPilih').value;
+  if(!logs[tgl]) logs[tgl]={};
+  const jam=new Date().toTimeString().slice(0,5);
+  const ket=jam>'07:15'?'Terlambat':'Tepat Waktu';
+  const lama=logs[tgl][idx]||{};
+  const rec={st:'H',masuk:jam,pulang:lama.pulang||'',ket:ket};
+  logs[tgl][idx]=rec;
+  kirimCloud({action:'UPSERT',tgl,idx,nama:ptk[idx].nama,...rec});
+}
+
+function absenPulang(idx){
+  const tgl=document.getElementById('tglPilih').value;
+  if(!logs[tgl]) logs[tgl]={};
+  const jam=new Date().toTimeString().slice(0,5);
+  const lama=logs[tgl][idx]||{st:'H',masuk:jam,ket:'Hadir'};
+  const rec={st:'H',masuk:lama.masuk,pulang:jam,ket:lama.ket};
+  logs[tgl][idx]=rec;
+  kirimCloud({action:'UPSERT',tgl,idx,nama:ptk[idx].nama,...rec});
+}
+
+function setStatus(idx,st){
+  const tgl=document.getElementById('tglPilih').value;
+  if(!logs[tgl]) logs[tgl]={};
+  if(st==='RESET'){
+    if(prompt('🔒 Masukkan PIN Kepala Sekolah untuk Reset Presensi:')!==PIN_KEPSEK) return alert('❌ PIN Salah! Hanya Kepala Sekolah yang dapat mereset absensi.');
+    delete logs[tgl][idx];
+    kirimCloud({action:'RESET',tgl,idx});
+  } else {
+    const rec={st:st,masuk:'-',pulang:'-',ket:st};
+    logs[tgl][idx]=rec;
+    kirimCloud({action:'UPSERT',tgl,idx,nama:ptk[idx].nama,...rec});
+  }
+}
+
+function cekUbahTanggal(){
+  const pilih=document.getElementById('tglPilih').value;
+  if(pilih!==tglHariIni){
+    if(prompt('🔒 Ubah tanggal absensi mundur/susulan memerlukan PIN Kepala Sekolah:')!==PIN_KEPSEK){
+      alert('❌ PIN Salah! Tanggal dikembalikan ke hari ini.');
+      document.getElementById('tglPilih').value=tglHariIni;
+    }
+  }
+  renderHarian();
+}
+
+function bukaAdminKepsek(){
+  if(prompt('🔒 Masukkan PIN Kepala Sekolah / Admin:')===PIN_KEPSEK) setTab(3);
+  else alert('❌ PIN Salah! Akses Panel PTK khusus Kepala Sekolah.');
+}
+
+function renderHarian(){
+  const tgl=document.getElementById('tglPilih').value;
+  const q=(document.getElementById('cariGuru').value||'').toLowerCase();
+  const grid=document.getElementById('gridGuru'); grid.innerHTML='';
+  let h=0,s=0,iz=0,dl=0,blm=0;
+
+  ptk.forEach((g,i)=>{
+    const rec=getLog(tgl,i);
+    if(!rec) blm++;
+    else if(rec.st==='H') h++;
+    else if(rec.st==='S') s++;
+    else if(rec.st==='I'||rec.st==='C') iz++;
+    else if(rec.st==='DL') dl++;
+
+    if(q && !g.nama.toLowerCase().includes(q) && !g.jab.toLowerCase().includes(q)) return;
+
+    const initNm=g.nama.split(' ').slice(0,2).map(x=>x[0]||'').join('').toUpperCase();
+    const cls=rec?(rec.st==='H'?'done':'izin'):'';
+    const stLabel=rec?(rec.st==='H'?'✅ Hadir ('+rec.ket+')':'📌 Status: '+rec.st):'⏳ Belum Absen';
+
+    const card=document.createElement('div');
+    card.className='g-card '+cls;
+    card.innerHTML='<div class="g-head"><div class="avatar">'+(initNm||'G')+'</div><div class="g-info"><b>'+g.nama+'</b><span>'+g.jab+' • '+stLabel+'</span></div></div><div class="g-time"><span>Datang: <b>'+(rec&&rec.masuk?rec.masuk:'--:--')+'</b></span><span>Pulang: <b>'+(rec&&rec.pulang?rec.pulang:'--:--')+'</b></span></div><div class="g-acts"><button class="masuk" onclick="absenMasuk('+i+')">✅ Masuk</button><button class="pulang" onclick="absenPulang('+i+')">🏠 Pulang</button><button class="st-btn" title="Sakit" onclick="setStatus('+i+',\'S\')">S</button><button class="st-btn" title="Izin" onclick="setStatus('+i+',\'I\')">I</button><button class="st-btn" title="Dinas Luar" onclick="setStatus('+i+',\'DL\')">DL</button><button class="st-btn" title="Reset (PIN Kepsek)" onclick="setStatus('+i+',\'RESET\')">🔒↺</button></div>';
+    grid.appendChild(card);
+  });
+
+  document.getElementById('sTot').textContent=ptk.length;
+  document.getElementById('sHadir').textContent=h;
+  document.getElementById('sSakit').textContent=s;
+  document.getElementById('sIzin').textContent=iz;
+  document.getElementById('sDl').textContent=dl;
+  document.getElementById('sBelum').textContent=blm;
+}
+
+function salinWA(){
+  const tgl=document.getElementById('tglPilih').value;
+  const tglTxt=new Date(tgl).toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  let hadir=[],ketLain=[],belum=[];
+  ptk.forEach((g,i)=>{
+    const r=getLog(tgl,i);
+    if(!r) belum.push(g.nama);
+    else if(r.st==='H') hadir.push('• '+g.nama+' ('+r.masuk+(r.pulang?' - '+r.pulang:'')+')');
+    else ketLain.push('• '+g.nama+' ('+r.st+')');
+  });
+  let txt='📋 *REKAP PRESENSI PTK SDN KARYASARI I*\n📅 '+tglTxt+'\n\n';
+  txt+='✅ *Sudah Absen Hadir ('+hadir.length+' PTK):*\n'+(hadir.length?hadir.join('\n'):'-')+'\n\n';
+  if(ketLain.length) txt+='📌 *Keterangan (S/I/DL) ('+ketLain.length+' PTK):*\n'+ketLain.join('\n')+'\n\n';
+  txt+='⏳ *Belum Mengisi Absen ('+belum.length+' PTK):*\n'+(belum.length?belum.map(n=>'• '+n).join('\n'):'Alhamdulillah lengkap semua 🙏')+'\n\n_Mohon Bapak/Ibu yang belum presensi agar segera klik absen di Portal E-Presensi SDN Karyasari I. Terima kasih._';
+  navigator.clipboard.writeText(txt).then(()=>alert('✅ Rekap presensi hari ini berhasil disalin! Tinggal tempel (Ctrl+V) di Grup WA SDN Karyasari I.'));
+}
+
+function renderBulanan(){
+  const bln=document.getElementById('blnPilih').value;
+  const [y,m]=bln.split('-').map(Number);
+  const jmlHari=new Date(y,m,0).getDate();
+  const nmBln=new Date(y,m-1,1).toLocaleDateString('id-ID',{month:'long',year:'numeric'}).toUpperCase();
+
+  document.getElementById('judulRekap').textContent='REKAPITULASI KEHADIRAN GURU DAN TENDIK — BULAN '+nmBln;
+
+  let html='<table><thead><tr><th rowspan="2">No</th><th rowspan="2">Nama Guru / Tendik</th><th colspan="'+jmlHari+'">Tanggal</th><th colspan="5">Jumlah</th></tr><tr>';
+  for(let d=1;d<=jmlHari;d++) html+='<th>'+d+'</th>';
+  html+='<th>H</th><th>S</th><th>I</th><th>DL</th><th>A</th></tr></thead><tbody>';
+
+  ptk.forEach((g,i)=>{
+    let cH=0,cS=0,cI=0,cDL=0,cA=0;
+    html+='<tr><td>'+(i+1)+'</td><td class="nm">'+g.nama+'</td>';
+    for(let d=1;d<=jmlHari;d++){
+      const dt=bln+'-'+String(d).padStart(2,'0');
+      const dayOfWeek=new Date(y,m-1,d).getDay();
+      const r=getLog(dt,i);
+      if(dayOfWeek===0){ html+='<td style="background:#fee2e2;color:#991b1b">L</td>'; }
+      else if(r){
+        html+='<td><b>'+r.st+'</b></td>';
+        if(r.st==='H')cH++; else if(r.st==='S')cS++; else if(r.st==='I'||r.st==='C')cI++; else if(r.st==='DL')cDL++;
+      } else { html+='<td>-</td>'; }
+    }
+    html+='<td><b>'+cH+'</b></td><td>'+cS+'</td><td>'+cI+'</td><td>'+cDL+'</td><td>'+cA+'</td></tr>';
+  });
+  html+='</tbody></table>';
+  document.getElementById('boxTabelBulan').innerHTML=html;
+}
+
+function renderPtk(){
+  const tb=document.getElementById('tbPtk'); tb.innerHTML='';
+  ptk.forEach((g,i)=>{
+    const tr=document.createElement('tr');
+    tr.innerHTML='<td>'+(i+1)+'</td><td><input value="'+g.nama+'" style="width:100%;border:none;padding:4px;font-weight:600" onchange="ptk['+i+'].nama=this.value;saveLocal();renderHarian()"></td><td><input value="'+g.nip+'" style="width:100%;border:none;padding:4px" onchange="ptk['+i+'].nip=this.value;saveLocal()"></td><td><input value="'+g.jab+'" style="width:100%;border:none;padding:4px" onchange="ptk['+i+'].jab=this.value;saveLocal();renderHarian()"></td><td><button style="border:none;background:none;color:#ef4444;cursor:pointer;font-weight:800" onclick="hapusPtk('+i+')">✕</button></td>';
+    tb.appendChild(tr);
+  });
+}
+
+function tambahPtk(){ptk.push({nama:'Nama Guru Baru, S.Pd.',nip:'-',jab:'Guru Kelas'});saveLocal();renderPtk();renderHarian();}
+function hapusPtk(i){if(confirm('Hapus PTK ini?')){ptk.splice(i,1);saveLocal();renderPtk();renderHarian();}}
+
+function setTab(n){
+  [1,2,3].forEach(i=>{
+    document.getElementById('tab'+i).classList.toggle('active',i===n);
+    document.getElementById('sec'+i).classList.toggle('hide',i!==n);
+  });
+  if(n===2) renderBulanan();
+}
+
+function backupAll(){
+  const b=new Blob([JSON.stringify({ptk,logs},null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='backup-absensi-sdn-karyasari1.json';a.click();
+}
+init();
+</script>
+</body>
+</html>
