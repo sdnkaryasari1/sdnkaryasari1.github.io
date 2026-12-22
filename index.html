@@ -315,36 +315,67 @@
     <p>Saksikan keseruan kegiatan belajar, Pramuka, P5, dan prestasi siswa SDN Karyasari I melalui pemutar langsung maupun kanal media sosial resmi.</p>
   </div>
 
-  <div class="grid-2" style="align-items:center;margin-bottom:24px;">
-    <div class="card">
-      <div class="video-wrap">
-        <iframe id="playerUtama" src="https://www.youtube.com/embed?listType=search&list=Kegiatan+Sekolah+Dasar+Pramuka+Kurikulum+Merdeka" title="Pemutar Video Kegiatan Sekolah" allowfullscreen></iframe>
-      </div>
-      <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
-        <input type="text" id="inputVideoUrl" placeholder="Tempel link video YouTube di sini untuk langsung diputar..." style="flex:1;padding:8px 12px;border:1px solid #cbd5e1;border-radius:8px;font-size:0.85rem;">
-        <button class="btn btn-navy" style="padding:8px 14px;font-size:0.84rem;" onclick="putarVideoBaru()">▶️ Putar di Layar</button>
-      </div>
-    </div>
-
-    <div style="display:flex;flex-direction:column;gap:14px;">
-      <div class="reel-card">
-        <div>
-          <span class="soc-badge soc-fb">📘 FACEBOOK REELS &amp; VIDEO</span>
-          <h3 style="margin-top:6px;">Dokumentasi Kegiatan &amp; Prestasi Siswa</h3>
-          <p style="font-size:0.86rem;color:var(--muted);">Tonton kumpulan video pendek (Reels), upacara bendera, lomba siswa, dan kegiatan sekolah di halaman Facebook resmi kami.</p>
+     <div>
+      <div class="card" style="margin-bottom:20px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+          <span class="soc-badge" style="background:#fee2e2;color:#b91c1c;">▶️ VIDEO EDUKASI RESMI KEMENDIKDASMEN RI</span>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-navy" style="padding:6px 12px;font-size:.82rem;" onclick="pilihYt('qvQSLvi_5WA')">🏃‍♂️ Senam Anak Indonesia Hebat</button>
+            <button class="btn btn-gold" style="padding:6px 12px;font-size:.82rem;" onclick="pilihYt('cozeCsjMV-4')">🌟 7 Kebiasaan Anak Hebat</button>
+          </div>
         </div>
-        <a href="https://www.facebook.com" target="_blank" class="btn btn-navy" style="justify-content:center;">Buka Video &amp; Reels Facebook →</a>
+        <div class="video-wrap">
+                    <iframe id="playerUtama" title="Video Edukasi Kemendikdasmen RI" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+        </div>
       </div>
 
-      <div class="reel-card">
-        <div>
-          <span class="soc-badge soc-tt">🎵 TIKTOK EDUKASI &amp; KREATIVITAS</span>
-          <h3 style="margin-top:6px;">Video Pendek Keseharian Generasi BERKARISMA</h3>
-          <p style="font-size:0.86rem;color:var(--muted);">Ikuti keseruan ice breaking kelas, gerakan 7 kebiasaan anak Indonesia hebat, dan karya siswa di TikTok sekolah.</p>
-        </div>
-        <a href="https://www.tiktok.com" target="_blank" class="btn btn-gold" style="justify-content:center;">Tonton Reels di TikTok →</a>
-      </div>
     </div>
+               <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;">
+
+          <div class="reel-card">
+            <div>
+              <span class="soc-badge" style="background:#fce7f3;color:#be185d;">📸 INSTAGRAM &amp; FACEBOOK RESMI</span>
+              <h3 style="margin-top:6px;">🌱 Edukasi Pilah Sampah &amp; Ucapan Terima Kasih</h3>
+              <p style="font-size:0.84rem;color:var(--muted);margin-bottom:8px;">Sosialisasi memilah sampah kering &amp; basah bersama Kepala SDN Karyasari I serta apresiasi untuk Pemkab &amp; DLH Karawang.</p>
+              <iframe id="vidIg1" width="100%" height="360" frameborder="0" scrolling="no" allowtransparency="true" style="border-radius:10px;border:1px solid #cbd5e1;background:#fff;"></iframe>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <a id="btnIg1" target="_blank" class="btn btn-navy" style="flex:1;justify-content:center;">📸 Instagram</a>
+              <a id="btnFb1" target="_blank" class="btn btn-blue" style="flex:1;justify-content:center;background:#1d4ed8;color:#fff;">📘 Facebook</a>
+            </div>
+          </div>
+
+          <div class="reel-card">
+            <div>
+              <span class="soc-badge" style="background:#fef3c7;color:#92400e;">🎉 CLASS MEETING &amp; MARKET DAY</span>
+              <h3 style="margin-top:6px;">🏆 Puncak Lomba &amp; Festival Jajanan Nusantara</h3>
+              <p style="font-size:0.84rem;color:var(--muted);margin-bottom:8px;">Kemeriahan penyerahan hadiah kejuaraan lomba Class Meeting dan Bazar Market Day Kelas 1–6 SDN Karyasari I.</p>
+              <iframe id="vidIg2" width="100%" height="360" frameborder="0" scrolling="no" allowtransparency="true" style="border-radius:10px;border:1px solid #cbd5e1;background:#fff;"></iframe>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <a id="btnIg2" target="_blank" class="btn btn-navy" style="flex:1;justify-content:center;">📸 Instagram</a>
+              <a id="btnFb2" target="_blank" class="btn btn-blue" style="flex:1;justify-content:center;background:#1d4ed8;color:#fff;">📘 Facebook</a>
+            </div>
+          </div>
+        </div>
+              <script>
+          function pilihYt(id){
+            document.getElementById('playerUtama').src=['https://www','youtube','com/embed/'+id].join('.');
+          }
+          (function(){
+            pilihYt('qvQSLvi_5WA');
+
+            const ig=['https://www','instagram','com/reel/'].join('.');
+            const fb=['https://www','facebook','com/share/v/'].join('.');
+            document.getElementById('vidIg1').src=ig+'DhPf8r0yM7c/embed';
+            document.getElementById('btnIg1').href=ig+'DhPf8r0yM7c/';
+            document.getElementById('btnFb1').href=fb+'1F1vyCKW6C/';
+            document.getElementById('vidIg2').src=ig+'DhPhRtASfOF/embed';
+            document.getElementById('btnIg2').href=ig+'DhPhRtASfOF/';
+            document.getElementById('btnFb2').href=fb+'1HVDKQZnmN/';
+          })();
+        </script>
   </div>
 </section>
 
